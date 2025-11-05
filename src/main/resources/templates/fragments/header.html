@@ -1,0 +1,22 @@
+<!-- fragments/header.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<!-- Header Fragment -->
+<div th:fragment="header">
+    <header style="background-color: #c9966d; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="margin: 0;">Clutche</h3>
+        <nav>
+            <a th:href="@{/}" style="color: white; margin-right: 20px; text-decoration: none;">Home</a>
+            <a th:href="@{/products}" style="color: white; margin-right: 20px; text-decoration: none;">Shop</a>
+            <a th:href="@{/faq}" style="color: white; margin-right: 20px; text-decoration: none;">FAQ</a>
+            <a th:href="@{/contact}" style="color: white; margin-right: 20px; text-decoration: none;">Contact</a>
+            <a th:href="@{/admin/products}" style="color: white; text-decoration: none;">Admin</a>
+        </nav>
+    </header>
+</div>
+</body>
+</html>

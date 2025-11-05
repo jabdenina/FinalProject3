@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clutche — Handbag Boutique</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>👜 Welcome to Clutche</h1>
+    <nav>
+        <a th:href="@{/}">Home</a> |
+        <a th:href="@{/products}">Shop</a> |
+        <a th:href="@{/about}">About</a> |
+        <a th:href="@{/contact}">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Discover Our Handcrafted Bags</h2>
+    <p>Elegant, minimal, and designed for everyday use.</p>
+    <a th:href="@{/products}" class="btn">Shop Now</a>
+</main>
+
+<footer>
+    <p>© 2025 Clutche. All rights reserved.</p>
+</footer>
+</body>
+</html>

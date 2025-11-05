@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clutche | Luxury Handbags</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CORRECT CSS PATH -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            background-color: #c9966d;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CAROUSEL ===== */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: calc(100% * 8);
+            animation: scroll 80s linear infinite;
+        }
+
+        .carousel-track img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-400%); }
+        }
+
+        .carousel-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+            z-index: 5;
+        }
+
+        .carousel-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .carousel-text p {
+            font-size: 1.4rem;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #c9966d;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #b27a4f;
+        }
+
+        /* ===== ABOUT US ===== */
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about img {
+            width: 50%;
+            max-width: 550px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* ===== FEATURED PRODUCTS ===== */
+        .featured {
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .featured h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f6f6f6;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/home" class="brand">Clutche</a>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/products">Shop</a>
+        <a href="/cart">Cart</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<div class="carousel-container">
+    <div class="carousel-track">
+        <img src="/images/cover1.png">
+        <img src="/images/cover2.png">
+        <img src="/images/cover3.png">
+        <img src="/images/cover4.png">
+        <img src="/images/cover5.png">
+        <img src="/images/cover6.png">
+        <img src="/images/cover1.png">
+    </div>
+    <div class="carousel-text">
+        <h1>Clutche</h1>
+        <p>Where luxury meets convenience — your style, your store.</p>
+        <a href="/products" class="btn">Shop Now</a>
+    </div>
+</div>
+
+<section class="about">
+    <img src="/images/aboutus.png" alt="About Clutche">
+    <div class="about-text">
+        <h2>About Us</h2>
+        <p>
+            Clutche is an online luxury handbag store where fashion meets convenience.
+            Browse curated collections, discover timeless designs, and enjoy a seamless shopping experience
+            crafted for modern elegance.
+        </p>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Featured Bags</h2>
+    <div class="product-grid">
+        <div th:each="product : ${featuredProducts}" class="product-card">
+            <!-- ✅ Display the correct product image -->
+            <img th:src="@{'/images/' + ${product.imageUrl}}" alt="Handbag">
+
+            <div class="product-info">
+                <h3 th:text="${product.name}">Product Name</h3>
+                <p th:text="'₱' + ${product.price}">₱0.00</p>
+                <a th:href="@{'/products/' + ${product.id}}" class="btn">View Details</a>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="/products" class="btn">View All Bags</a>
+    </div>
+</section>
+
+<footer>
+    © 2025 Clutche. All Rights Reserved.
+</footer>
+
+</body>
+</html>
